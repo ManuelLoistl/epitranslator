@@ -27,10 +27,10 @@ At **[epitranslator.com](https://epitranslator.com)**:
    overrides the source.
 3. Press **Translate**. The `model.py` streams into the right pane with syntax
    highlighting.
-4. Review the **translation report**: an attention banner (guessed parameters,
+4. Review the **translation report**: an attention banner (parameters not in the source,
    dropped structure, a dynamics-free source) and an audit of every compartment,
    parameter, and intervention, each tagged with its provenance:
-   `source` / `converted` / `derived` / `guessed`.
+   `source` / `converted` / `derived` / `not in source`.
 5. Review the generated **`model.md`** — the documentation file that sits next to
    `model.py` in the model's folder — and copy or download it alongside the code.
 6. **Copy or download** the `model.py` and `model.md`, make final adjustments and

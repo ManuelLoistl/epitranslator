@@ -113,7 +113,7 @@ REPORT_MAX_TOKENS = int(os.environ.get("TRANSLATOR_REPORT_MAX_TOKENS", "16000"))
 # JSON schema the report call is constrained to (structured outputs). Every
 # object sets additionalProperties=False and lists its required keys, per the
 # structured-outputs rules. `value` is a string to avoid number/string unions.
-_ORIGIN = {"type": "string", "enum": ["source", "converted", "derived", "guessed"]}
+_ORIGIN = {"type": "string", "enum": ["source", "converted", "derived", "not_in_source"]}
 _ELEMENT_REQUIRED = ["origin", "note"]
 REPORT_SCHEMA = {
     "type": "object",

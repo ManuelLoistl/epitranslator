@@ -25,10 +25,10 @@ was actually produced (read it), compared against the source.
   in days became a per-day rate; a percentage became a fraction).
 - **derived** — computed or restructured from the source (e.g. a transmission
   rate obtained from R0; a compartment split in two for a competing-risks branch).
-- **guessed** — NOT present in the source; invented as a plausible default
+- **not_in_source** — NOT present in the source; invented as a plausible default
   (common when the source keeps numeric parameters in separate config/data files).
 
-Compartments use source / derived / guessed. Interventions use source / guessed.
+Compartments use source / derived / not_in_source. Interventions use source / not_in_source.
 `source_name` is the element's name in the source, or null if it has no source
 counterpart. `value`/`unit` apply to parameters (give value as a string).
 
@@ -42,7 +42,7 @@ Each has a `severity` and a `category`.
   - **no_dynamics** — the source contained no actual model dynamics (e.g. a run
     wrapper or entry-point script); the compartments and rates in the model.py
     were INFERRED, not translated. Always `high`. Say so plainly in the detail.
-  - **invented** — one or more guessed compartments / parameters / interventions.
+  - **invented** — one or more not_in_source compartments / parameters / interventions.
   - **dropped_structure** — structure was simplified away (age structure,
     stochasticity, spatial coupling, non-exponential delays, interventions).
   - **model_mismatch** — the source is a fundamentally different model class

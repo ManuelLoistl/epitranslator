@@ -171,7 +171,7 @@
   table.audit td, table.audit th { text-align: left; padding: 4px 6px;
                border-bottom: 1px solid var(--border); vertical-align: top; }
   .badge { font-size: 10px; padding: 1px 6px; border-radius: 10px; }
-  .badge.guessed { background: var(--accent); color: #fff; }
+  .badge.not_in_source { background: var(--accent); color: #fff; white-space: nowrap; }
   .badge.derived, .badge.converted { background: #2b3645; color: var(--text); }
   .badge.source { background: transparent; color: var(--muted); }
   dialog.modal-box { padding: 0; color: var(--text); background: var(--panel);
@@ -667,7 +667,7 @@ function renderReport(r) {
       tr.innerHTML =
         `<td>${mapping}</td>` +
         `<td>${extra}</td>` +
-        `<td><span class="badge ${escapeHtml(row.origin || "source")}">${escapeHtml(row.origin || "source")}</span></td>` +
+        `<td><span class="badge ${escapeHtml(row.origin || "source")}">${escapeHtml((row.origin || "source").replace(/_/g, " "))}</span></td>` +
         `<td>${escapeHtml(row.note || "")}</td>`;
       table.appendChild(tr);
     }
